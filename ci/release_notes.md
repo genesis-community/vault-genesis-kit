@@ -12,13 +12,15 @@ Work through these steps in order when you move an existing environment to this 
 
 3. Upgrade Genesis to 3.1.0 or later, make sure the deploy host has `safe` 1.24 or later and `curl`, and then set `kit.version` to 3.0.0 in each environment file.
 
-4. Plan for an outage. Every node restarts sealed, so the Vault is down until post-deploy unseals it, and environments that use it as their secrets provider can't deploy in that window.
+4. Upload an `ubuntu-noble` stemcell to the Director before you deploy, unless the environment sets `params.stemcell_os`. The kit's default stemcell moved from `ubuntu-jammy` to `ubuntu-noble`, so an environment that doesn't name one recreates every Vault VM on the noble stemcell.
 
-5. Deploy one environment at a time. Post-deploy unseals every node when the deploy ends, so `genesis <env> do unseal` is only needed when it can't.
+5. Plan for an outage. Every node restarts sealed, so the Vault is down until post-deploy unseals it, and environments that use it as their secrets provider can't deploy in that window.
 
-6. Expect existing Consul servers to keep their BoltDB raft log. Consul uses the WAL log store for new clusters, but a server with an existing `raft.db` file isn't migrated automatically. A rebuilt node picks up WAL.
+6. Deploy one environment at a time. Post-deploy unseals every node when the deploy ends, so `genesis <env> do unseal` is only needed when it can't.
 
-7. Check any script that calls the Vault API directly. Vault 2.x rejects request paths that aren't cleaned, limits RSA keys to a modulus of 8192 bits, and requires a token to rekey or generate a root token.
+7. Expect existing Consul servers to keep their BoltDB raft log. Consul uses the WAL log store for new clusters, but a server with an existing `raft.db` file isn't migrated automatically. A rebuilt node picks up WAL.
+
+8. Check any script that calls the Vault API directly. Vault 2.x rejects request paths that aren't cleaned, limits RSA keys to a modulus of 8192 bits, and requires a token to rekey or generate a root token.
 
 ## Improvements
 
@@ -58,4 +60,4 @@ Work through these steps in order when you move an existing environment to this 
 
 * The kit's spec suite passed none of its four environments, because the deployment files lacked `kit.name` and `kit.version`. They now carry both, and the whole suite passes.
 
-* The `ubuntu-bionic` default named in the manual for `stemcell_os` was out of date. The default is `ubuntu-jammy`.
+* The `ubuntu-bionic` default named in the manual for `stemcell_os` was out of date. The manual now names the `ubuntu-noble` default.

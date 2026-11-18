@@ -68,7 +68,7 @@ The following features are supported by this kit:
   and `z3`.
 
 - `stemcell_os` - The operating system stemcell you want to deploy
-  on. (default: `ubuntu-jammy`, or `ubuntu-resolute` when the `resolute` feature is on)
+  on. (default: `ubuntu-noble`, or `ubuntu-resolute` when the `resolute` feature is on)
 
 - `stemcell_version` - The specific version of the stemcell you want
   to deploy on. (default: `latest`)
@@ -263,7 +263,7 @@ When the Doomsday integration is on, every deploy issues a new AppRole secret ID
 
 ## History
 
-Version 3.0.0 adds the `resolute` feature for the Ubuntu 26.04 stemcell, moves to Vault 2.2.0 and Consul 2.0.4, and pins safe 0.3.4, which starts its processes with `setpriv` in place of `chpst` and holds each node in post-start until Consul is healthy. Its hooks unseal every node, keep seal keys off command lines and out of deploy output, and initialize only an empty cluster.
+Version 3.0.0 adds the `resolute` feature for the Ubuntu 26.04 stemcell, moves to Vault 2.2.0 and Consul 2.0.4, and pins safe 0.3.4, which starts its processes with `setpriv` in place of `chpst` and holds each node in post-start until Consul is healthy. It moves the default stemcell from ubuntu-jammy to ubuntu-noble. Its hooks unseal every node, keep seal keys off command lines and out of deploy output, and initialize only an empty cluster.
 
 Version 2.0.0 adds support for additional cloud providers (STACKIT, OCFP) and
 updates to the newer stemcell versions.

@@ -134,7 +134,7 @@ EOF
   return $self->done(1);
 }
 
-# Ubuntu resolute stemcells (opt-in; the default stays ubuntu-jammy).
+# Ubuntu resolute stemcells (opt-in; the default stays ubuntu-noble).
 # Called after every other fragment is added so that it overrides the
 # stemcell os default.
 sub _process_resolute {
@@ -148,7 +148,7 @@ sub _process_resolute {
       "Remove that parameter.", $stemcell_os
     ) if $stemcell_os ne 'ubuntu-resolute';
     $self->add_files('manifests/resolute.yml');
-  } elsif ($self->env->lookup('params.stemcell_os', 'ubuntu-jammy') eq 'ubuntu-resolute') {
+  } elsif ($self->env->lookup('params.stemcell_os', 'ubuntu-noble') eq 'ubuntu-resolute') {
     bail(
       "The environment sets #c{params.stemcell_os} to ubuntu-resolute " .
       "without the #c{resolute} feature.  Enable the feature and remove " .
