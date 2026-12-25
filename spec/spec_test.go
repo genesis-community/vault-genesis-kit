@@ -22,6 +22,13 @@ var _ = Describe("Vault Kit", func() {
 			CloudConfig: "aws",
 			CPI:         "aws",
 		})
+		// A kit.yml that does not require the cloud config for the
+		// manifest leaves Genesis with no zones to look a CPI up in.
+		Test(Environment{
+			Name:        "cloud-config-merge",
+			CloudConfig: "aws",
+			CPI:         "aws",
+		})
 		Test(Environment{
 			Name:        "base-all-params",
 			CloudConfig: "aws",

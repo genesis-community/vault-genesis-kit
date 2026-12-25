@@ -24,7 +24,9 @@ supports:
 - pve
 
 required_configs:
-  blueprint: []
+  # Genesis reads the CPI of each zone from the cloud config when it checks
+  # the stemcells, and it merges the cloud config only for a manifest.
+  cloud: [ manifest, check ]
 
 certificates:
   base:

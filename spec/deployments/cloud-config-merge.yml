@@ -1,0 +1,19 @@
+---
+kit:
+  name:    dev
+  version: latest
+  features: []
+
+genesis:
+  env:   cloud-config-merge
+
+params:
+  auxiliary_vault: true
+  ips:
+    - 10.99.0.16
+    - 10.99.0.17
+    - 10.99.0.18
+  # The zone comes from the cloud config, so this renders only when Genesis
+  # merges the cloud config into the manifest. Genesis finds the CPI of a
+  # zone in the same merge when it checks the stemcells.
+  availability_zones: [(( grab azs.z2.name ))]
